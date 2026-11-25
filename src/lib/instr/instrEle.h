@@ -94,7 +94,7 @@ namespace kathryn{
             Slice srcSlice;
             Slice desSlice;
             Operable* sliced = nullptr;
-            bool operator < (const IterImm& rhs){
+            bool operator < (const IterImm& rhs) const{
                 return desSlice.start < rhs.desSlice.start;
             }
         };

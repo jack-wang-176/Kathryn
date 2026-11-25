@@ -1,0 +1,7 @@
+CompileFlags:
+  CompilationDatabase: build
+  Add:
+    - -std=c++17
+    - -mmacosx-version-min=13.0
+    - -I/Users/wangyuxin/Desktop/06-reasearch/hardware-software/Kathryn/src
+    - -DKATHRYN_PROJ_FOLD_PATH=/Users/wangyuxin/Desktop/06-reasearch/hardware-software/Kathryn

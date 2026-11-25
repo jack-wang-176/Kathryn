@@ -358,8 +358,11 @@ namespace kathryn{
 
     void MasterRule::doAsm(){
 
-        bool effSrc[_master->getAmtSrcReg()] = {};
-        bool effDes[_master->getAmtDesReg()] = {};
+        bool effSrc[_master->getAmtSrcReg()];
+        bool effDes[_master->getAmtDesReg()];
+        std::fill_n(effSrc, _master->getAmtSrcReg(), false);
+        std::fill_n(effDes, _master->getAmtDesReg(), false);
+
         /** declare assignment and check the effective hardware*/
         /** for register*/
         for (RegIdxAsm& srcRegAsm: _srcRegAsms){

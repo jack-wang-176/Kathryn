@@ -74,3 +74,24 @@ add_executable(Kathryn
 if (BUILD_RIDECORE)
     target_link_libraries(Kathryn PRIVATE verilator_ridecore)
 endif ()
+
+#add gw100_mini construction request only for exper now
+
+set(GW100_UNIT_ENTRY "${CMAKE_SOURCE_DIR}/gw100_local/gw100_unit_gen.cpp"
+    CACHE FILEPATH "Entry source file for GW100 minimal unit generator")
+
+if (EXISTS "${GW100_UNIT_ENTRY}")
+    add_executable(gw100_unit_gen
+            ${GW100_UNIT_ENTRY}
+            src/kathryn.cpp
+            src/frontEnd/cmd/paramReader.cpp
+            ${SRC_ABS}
+            ${SRC_MODEL}
+            ${SRC_SIM}
+            ${SRC_GEN}
+            ${SRC_UTIL}
+            ${SRC_PARAM}
+            ${SRC_LIB}
+            ${SRC_MODEL_COMPILE}
+    )
+endif ()
