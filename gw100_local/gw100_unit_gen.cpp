@@ -29,7 +29,9 @@ int main() {
     
     mMod(dut,MiniCounter,1);
 
+    //先进行 aot 后进行 veirlog 部分
     startModelKathryn();
+    startAotExportKathryn("gw100_out/mini_counter_core.hh", "MiniCounterCore", "gw100_aot", false);
 
     PARAM genParams;
     genParams["genFolder"]   = "gw100_out";

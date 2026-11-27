@@ -20,6 +20,15 @@ namespace kathryn{
         genCtrl->initEnv(params);
         genCtrl->start();
     }
+    
+    void startAotExportKathryn(const std::string& outHeaderPath,
+                               const std::string& structName,
+                               const std::string& nsName,
+                               bool includeValRepHeader){
+        ProxyBuildMng pbm(structName);
+        pbm.setStartModule(getGlobalModulePtr());
+        pbm.startWriteAotHeader(outHeaderPath, structName, nsName, includeValRepHeader);
+    }
 
     void resetKathryn(){
 

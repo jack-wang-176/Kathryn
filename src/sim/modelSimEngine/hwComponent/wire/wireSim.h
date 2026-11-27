@@ -14,6 +14,7 @@ namespace kathryn{
     public:
         WireSimEngine(Wire* master, VCD_SIG_TYPE sigType);
         void markSV(const std::string& str) override {markSV_base(str);}
+        Wire* getMaster() const { return _master; }
     };
 
 }

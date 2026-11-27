@@ -20,9 +20,12 @@ namespace kathryn{
 
     void startModelKathryn();
     void startGenKathryn(PARAM& params);
+    void startAotExportKathryn(const std::string& outHeaderPath,
+                               const std::string& structName,
+                               const std::string& nsName = "gw100_aot",
+                               bool includeValRepHeader = true);
     void resetKathryn();
     PARAM readParamKathryn(std::string filePath);
-
 }
 
 #endif //KATHRYN_KATHRYN_H

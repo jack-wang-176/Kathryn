@@ -181,6 +181,11 @@ namespace kathryn{
         //////// void start write creator
         void startWriteCreateFunc();
 
+        void startWriteAotHeader(const std::string& outHeaderpath,
+                                 const std::string& structName,
+                                 const std::string& nsName = "gw100_aot",
+                                 bool includeValRepHeader = true);
+
         //////// for screening clock mode
         std::vector<ModelProxyBuild*> screenClockMode(CLOCK_MODE clkMode,
                                                       std::vector<ModelProxyBuild*> srcs);
